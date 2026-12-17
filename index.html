@@ -2,12 +2,12 @@
 <html lang="hr">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#4fb3e8">
+<meta name="theme-color" content="#141518">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kladiona analize</title>
-<meta name="claude:search" content="Dnevne analize nogometa, košarke i tenisa s kvotama, procjenama u postocima i listićima različitog rizika. Izgleda kao službeni program utakmica: nebesko plava naslovnica s planom igrališta, bijele kartice utakmica, suci, kartoni i korneri te listići od sigurnih do jackpota. Daily sports betting analysis and slip builder.">
+<meta name="claude:search" content="Dnevne analize nogometa, košarke i tenisa s kvotama, procjenama u postocima i listićima različitog rizika. Izgleda kao futuristički gaming interfejs u bijeloj, crnoj i narančastoj boji: crna naslovnica s kosim narančastim prugama, kartice s ukoso odrezanim kutovima, suci, kartoni i korneri te listići od sigurnih do jackpota. Daily sports betting analysis and slip builder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: floodlit night match, calm confidence, numbers first
    IDEA: a stadium at night, the scoreboard glowing above the pitch
@@ -488,6 +488,87 @@ h1,h2,h3,.num{font-family:Outfit,system-ui,sans-serif;font-weight:700;letter-spa
 .lx .lxp{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}.lx .lxp .num{font-weight:900;font-size:18px;color:var(--lime)}.lx .lxp span:last-child{font-size:11.5px;color:var(--mute)}
 .lx p{margin:4px 0}.lx .lxt{color:var(--mute)}
 .lx .lxgo{margin-top:6px;border:1px solid var(--line);background:none;border-radius:8px;padding:6px 10px;font:700 12.5px inherit;color:var(--lime);cursor:pointer}
+
+/* ASIIMOV (17. 12.): Mario je odabrao prijedlog E. Samo izgled, nalijepljeno preko fed.css.
+   COLOUR: bijelo-siva podloga #efeeeb, crna #141518, jarko narančasta #ff6b13; noću isto, ali tamno sivo
+   TYPE: Chakra Petch (naslovi, brojke) + Inter (tekst)
+   SHAPE: kutovi odrezani ukoso, dijagonalne pruge, crna traka gore i crna naslovnica s narančastim kosim prugama */
+:root{--o:#ff6b13;--ok:#141518;--cut:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+--bg:light-dark(#efeeeb,#0f1012);--card:light-dark(#ffffff,#1a1b1f);--card2:light-dark(#f4f3f0,#222429);--soft:light-dark(#e6e5e1,#2a2c32);
+--line:light-dark(#dedcd7,rgba(255,255,255,.10));--line2:light-dark(#c8c6c0,rgba(255,255,255,.2));
+--ink:light-dark(#141518,#f1f1ef);--mute:light-dark(#62656c,#a3a6ad);
+--sky:var(--o);--skyd:light-dark(#d9560a,#ff8a45);--lime:var(--skyd);--cyan:var(--skyd);
+--safe:light-dark(#12804b,#3ccf86);--mid:light-dark(#b86a00,#ffb547);--risk:light-dark(#d1302a,#ff6f66);--on:#141518}
+body{background:var(--bg)}
+h1,h2,h3,.num,.brand,.date,.day,.cells b,.pk .pc,.exp,.lsc{font-family:"Chakra Petch",Outfit,system-ui,sans-serif!important}
+/* gornja traka */
+.bar{background:var(--ok);border-bottom:3px solid var(--o);color:#fff}
+.brand{color:#fff;text-transform:uppercase;letter-spacing:.04em;font-size:22px}
+.brand em{color:var(--o)}
+.brand svg rect{fill:var(--o)}.brand svg circle,.brand svg path{stroke:#141518}.brand svg circle:last-child{fill:#141518}
+.pill,.lang>button{background:#24262b;border:1px solid #3a3d44;color:#fff;border-radius:0;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.pill b{background:var(--o);color:#fff;border-radius:0}
+.menu{border-radius:0}
+/* naslovnica */
+.board{border-radius:0;clip-path:var(--cut);color:#fff;
+ background:linear-gradient(112deg,transparent 0 68%,var(--ok) 68% 71%,transparent 71% 76%,var(--o) 76% 84%,transparent 84% 90%,var(--ok) 90% 92%,transparent 92%) right/100% 100% no-repeat,
+ linear-gradient(112deg,var(--ok) 0 64%,#efeeeb 64%)}
+.board .pitch{display:none}
+.hero .k,.board .k{color:#c9cbd0;opacity:1}
+.live{color:var(--o);background:rgba(255,107,19,.12);border-radius:0}
+.live i{background:var(--o)}
+.day{color:var(--o);text-transform:uppercase;letter-spacing:.1em;font-size:clamp(16px,3vw,22px)}
+.date{color:#fff;-webkit-text-fill-color:#fff;letter-spacing:-.02em}
+.cells div{background:#efeeeb;border-radius:0;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.cells b{color:#141518}.cells span{color:#55585f}
+.cells div:last-child{background:var(--o)}.cells div:last-child b{color:#fff}.cells div:last-child span{color:#fff}
+/* sekcije */
+.sec h2{text-transform:uppercase;letter-spacing:.01em}
+.sec h2>span:last-child{color:var(--o)}
+.sec>.sh{border-bottom:2px solid var(--ink);position:relative;padding-bottom:8px}
+.sec>.sh::after{content:"";position:absolute;left:0;bottom:-2px;width:64px;height:6px;background:var(--o)}
+.chips{border-radius:0;background:var(--card)}
+.chips button{border-radius:0}
+.chips button[aria-pressed=true]{background:var(--ok);color:#fff}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--o)}}
+/* donji izbornik i bočni */
+.tabs a{border-radius:0}
+.tabs a[aria-current=page],:root[data-theme=dark] .tabs a[aria-current=page]{background:var(--o)!important;color:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs a[aria-current=page]{background:var(--o);color:#fff}}
+@media(max-width:899px){.tabs{background:var(--ok);border:0;border-top:3px solid var(--o);border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}.tabs a{color:#b9bcc3}.tabs a[aria-current=page]{color:#fff}}
+/* kartice */
+.card,.mc,.tk,.lvc,.strip>*,.strip .card{border-radius:0!important;clip-path:var(--cut)}
+.mc{border-left:4px solid var(--o)}
+.mid .num{background:var(--ok);color:#fff;border:0;border-radius:0;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.od{border-radius:0;border-color:var(--line);background:var(--card2);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.od.fav{background:var(--o);border-color:var(--o)}.od.fav .num,.od.fav small{color:#fff}
+.more{text-transform:uppercase;letter-spacing:.06em;font-size:12.5px}
+.mh:hover .more{background:var(--card2)}
+.say::first-letter{color:var(--o)}
+.pk{background:var(--ok);color:#fff;border:0;border-radius:0;clip-path:var(--cut);box-shadow:inset 4px 0 0 var(--c)}
+.pk .mk{color:#fff}.pk .why{color:#b9bcc3}.pk .num{color:#fff}
+.pk .pc{color:var(--o)}
+.pk .add{border-radius:0}
+.box,.wx,.exb,.exi{border-radius:0}
+.exi{background-image:linear-gradient(90deg,color-mix(in srgb,var(--o) 16%,transparent) calc(var(--p)*1%),transparent 0)}
+.btn,.add,button.add{border-radius:0}
+/* listići */
+.tk .top{background:var(--ok);border-bottom:3px solid var(--o)}
+.tk .top h3{color:#fff;text-transform:uppercase}
+.tk .top>span{color:#fff;border-color:#3a3d44;border-radius:0}
+.tk .foot{background:repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,var(--ink) 5%,transparent) 10px 20px)}
+.tk.s .tot .num,.tk.m .tot .num,.tk.r .tot .num,.tk.j .tot .num{color:var(--o)}
+.tk.j{--c:var(--o)}
+.tk.won::before{background:rgba(18,128,75,.3)}.tk.lost::before{background:rgba(209,48,42,.3)}
+.tk.won .top{background:#12804b;border-color:#0c5c35}.tk.lost .top{background:#d1302a;border-color:#9d1f1a}
+.tk.won .foot,.tk.lost .foot{background:none}
+.fab{background:var(--ok);border-radius:0;clip-path:var(--cut);border-bottom:3px solid var(--o)}
+.fab i{background:var(--o);border-radius:0}
+.lx .lxp .num{color:var(--o)}
+.lsc span{color:var(--o)}
+.bar2{background:var(--ok)}.bar2 i{background:var(--o)}
+.stake input{border-radius:0}
 </style>
 </head>
 <body>
