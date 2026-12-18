@@ -488,6 +488,11 @@ h1,h2,h3,.num{font-family:Outfit,system-ui,sans-serif;font-weight:700;letter-spa
 .lx .lxp{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}.lx .lxp .num{font-weight:900;font-size:18px;color:var(--lime)}.lx .lxp span:last-child{font-size:11.5px;color:var(--mute)}
 .lx p{margin:4px 0}.lx .lxt{color:var(--mute)}
 .lx .lxgo{margin-top:6px;border:1px solid var(--line);background:none;border-radius:8px;padding:6px 10px;font:700 12.5px inherit;color:var(--lime);cursor:pointer}
+/* 18. 12.: datum i vrijeme para u svom redu ispod imena klubova; dugo ime se lomi umjesto da se reže */
+.leg small{white-space:normal;overflow:visible;text-overflow:clip}
+.leg .when{display:flex;width:fit-content;align-items:center;gap:5px;margin:3px 0 0;padding:0;background:none;border-radius:0;font-size:11.5px;white-space:nowrap}
+.leg .when::before{content:none}
+.leg .when svg{display:block;width:11px;height:11px}
 
 /* ASIIMOV (17. 12.): Mario je odabrao prijedlog E. Samo izgled, nalijepljeno preko fed.css.
    COLOUR: bijelo-siva podloga #efeeeb, crna #141518, jarko narančasta #ff6b13; noću isto, ali tamno sivo
@@ -778,8 +783,8 @@ setInterval(()=>{if(lvState==="ok")drawLv()},30000);
 const SP={fb:"#i-fb",bb:"#i-bb",tn:"#i-tn"};
 const legX=l=>{if(l[10])return l[10];const ln=l[9],m=l[5]&&findM(l[5]);if(!ln||!m)return null;let why="",p=l[7];if(ln[0]==="p"){const q=m.picks[ln[1]];why=q.why;p=q.p}else if(ln[0]==="x"){const q=m.ex[ln[1]];why=q.why;p=q.p}else{const q=m.props[ln[1]];why=q[2]+(q[4]?" · "+q[4]+"%":"")}return {why,text:m.text,p,id:m.id,s:m.lg==="NBA"?"kosarka":"nogomet"}};
 const legLogos=e=>{const ps=String(e).split(" – ");if(ps.length!==2)return "";return `<span class="lgo">${ps.map(n=>{const src=logoSrc("",n);return src?`<img src="${src}" alt="" loading="lazy">`:""}).join("")}</span>`};
-const legHTML=l=>{const [sp,e,m,o,r,id,at]=l;const x=legX(l);return `<div class="leg${r?" "+r:""}${x?" lk":""}"${x?' role="button" tabindex="0" aria-expanded="false"':""}><svg class="ico"><use href="${r==="w"?"#i-ok":r==="l"?"#i-no":SP[sp]}"/></svg><div><b>${m}</b><small>${legLogos(e)}${e}${whenHTML(id,at)}</small></div><span class="o">${fx(o)}${x?'<svg class="ico chev"><use href="#i-dn"/></svg>':""}</span>${x?`<div class="lx">${x.p?`<div class="lxp"><span class="num">${x.p}%</span><span>${t("lxP")}</span></div>`:""}<p class="lxw"><b>${t("lxWhy")}</b> ${x.why}</p>${x.text?`<p class="lxt">${x.text}</p>`:""}${x.id&&findM(x.id)?`<button type="button" class="lxgo" data-go="${x.id}" data-s="${x.s}">${t("lxGo")}</button>`:""}</div>`:""}</div>`};
-const ticket=(s,st)=>{const tt=st==="won"?s.legs.reduce((x,l)=>x*(l[4]==="n"?1:l[3]),1):prod(s.legs),tier=String(s.id).endsWith("S8")?"j":s.tier,ws=s.legs.filter(l=>l[4]==="w").length;const ch=s.legs.every(l=>l[7])?Math.round(s.legs.reduce((x,l)=>x*l[7]/100,1)*100):0;
+const legHTML=l=>{const [sp,e,m,o,r,id,at]=l;const x=legX(l);return `<div class="leg${r?" "+r:""}${x?" lk":""}"${x?' role="button" tabindex="0" aria-expanded="false"':""}><svg class="ico"><use href="${r==="w"?"#i-ok":r==="l"?"#i-no":SP[sp]}"/></svg><div><b>${m}</b><small>${legLogos(e)}${e}</small>${whenHTML(id,at)}</div><span class="o">${fx(o)}${x?'<svg class="ico chev"><use href="#i-dn"/></svg>':""}</span>${x?`<div class="lx">${x.p?`<div class="lxp"><span class="num">${x.p}%</span><span>${t("lxP")}</span></div>`:""}<p class="lxw"><b>${t("lxWhy")}</b> ${x.why}</p>${x.text?`<p class="lxt">${x.text}</p>`:""}${x.id&&findM(x.id)?`<button type="button" class="lxgo" data-go="${x.id}" data-s="${x.s}">${t("lxGo")}</button>`:""}</div>`:""}</div>`};
+const ticket=(s,st)=>{const tt=st==="won"?s.legs.reduce((x,l)=>x*(l[4]==="n"?1:l[3]),1):prod(s.legs),tier=/S[89]$/.test(String(s.id))?"j":s.tier,ws=s.legs.filter(l=>l[4]==="w").length;const ch=s.legs.every(l=>l[7])?Math.round(s.legs.reduce((x,l)=>x*l[7]/100,1)*100):0;
  return `<div class="tk card ${tier}${st?" "+st:""}">${st?`<svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><use href="#wm-${st==="won"?"ok":"no"}"/></svg>`:""}
 <div class="top"><div><span class="tier">${tier==="j"?t("jp"):t(s.tier)}</span><h3>${s.name}</h3></div><span>${s.legs.length} ${plur(s.legs.length,"leg")}</span></div>
 <div class="legs">${s.legs.map(legHTML).join("")}</div>
@@ -796,7 +801,7 @@ const drawDn=()=>{const done=D.slips.filter(s=>s.status!=="open").concat(D.done|
 const drawMy=()=>{const tt=my.reduce((x,p)=>x*p.o,1);$("myc").textContent=my.length;
  $("fab").classList.toggle("on",my.length>0&&!["#moj","#admin"].includes(location.hash));$("fn").textContent=t("fabN")(my.length);$("ft").textContent=fx(tt);
  $("my").innerHTML=my.length?`<div class="tickets"><div class="tk card m"><div class="top"><h3>${t("my")}</h3><button type="button" class="add" id="clr">${t("clr")}</button></div>
- <div class="legs">${my.map(p=>`<div class="leg"><svg class="ico"><use href="${SP[p.sp]||"#i-fb"}"/></svg><div><b>${esc(p.m)}</b><small>${esc(p.ev)}${whenHTML(String(p.k).split("-")[0])}</small></div><span class="o" style="display:flex;align-items:center;gap:6px">${fx(p.o)}<button type="button" class="add in" data-rm="${esc(p.k)}" aria-label="×">×</button></span></div>`).join("")}</div>
+ <div class="legs">${my.map(p=>`<div class="leg"><svg class="ico"><use href="${SP[p.sp]||"#i-fb"}"/></svg><div><b>${esc(p.m)}</b><small>${esc(p.ev)}</small>${whenHTML(String(p.k).split("-")[0])}</div><span class="o" style="display:flex;align-items:center;gap:6px">${fx(p.o)}<button type="button" class="add in" data-rm="${esc(p.k)}" aria-label="×">×</button></span></div>`).join("")}</div>
  <div class="foot"><div class="tot"><span class="note">${t("tot")}</span><span class="num">${fx(tt)}</span></div><div class="stake"><label>${t("stake")} <input type="number" min="0" step="0.5" value="2" data-t="${tt}" inputmode="decimal"></label><span>${t("pay")} <b class="pay">${fx(2*tt)} €</b></span></div></div></div></div>
  ${new Set(my.map(p=>p.ev)).size<my.length?`<p class="note">${t("same")}</p>`:""}`:`<div class="empty">${t("empty")}</div>`};
 const drawTop=()=>{document.documentElement.lang=L;document.querySelectorAll("[data-i]").forEach(el=>{const v=t(el.dataset.i);if(typeof v==="string")el.innerHTML=v});
