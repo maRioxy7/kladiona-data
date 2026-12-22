@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#141518">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kladiona analize</title>
-<meta name="claude:search" content="Dnevne analize nogometa, košarke i tenisa s kvotama, procjenama u postocima i listićima različitog rizika. Izgleda kao futuristički gaming interfejs u bijeloj, crnoj i narančastoj boji: crna naslovnica s kosim narančastim prugama, kartice s ukoso odrezanim kutovima, suci, kartoni i korneri te listići od sigurnih do jackpota. Daily sports betting analysis and slip builder.">
+<meta name="claude:search" content="Dnevne analize nogometa, košarke i tenisa s kvotama, procjenama u postocima i listićima različitog rizika. Izgleda kao futuristički gaming interfejs u bijeloj, crnoj i narančastoj boji: crna traka izbornika na vrhu, niska naslovnica s kosim narančastim prugama, kompaktni redovi utakmica s ukoso odrezanim kutovima, suci, kartoni i korneri te listići od sigurnih do jackpota. Daily sports betting analysis and slip builder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -581,6 +581,92 @@ h1,h2,h3,.num,.brand,.date,.day,.cells b,.pk .pc,.exp,.lsc{font-family:"Chakra P
 .lsc span{color:var(--o)}
 .bar2{background:var(--ok)}.bar2 i{background:var(--o)}
 .stake input{border-radius:0}
+
+/* HUD (22. 12.): novi raspored u Asiimov bojama. Samo CSS preko asiimov.css, bez promjena u app.js i podacima.
+   Izbornik je gore kao ljepljiva crna traka, naslovnica je niska HUD traka, utakmice su kompaktni redovi
+   (vrijeme lijevo, momčadi jedna ispod druge, kvote ispod), listići uz lijevu traku u boji rizika. */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.bar{position:relative;top:auto;border-bottom:0}
+/* izbornik: gore, ljepljiv, na svim širinama */
+.shell{display:block!important;max-width:1240px;padding:0}
+.tabs,.tabs[class]{position:sticky!important;top:0!important;left:auto!important;right:auto!important;bottom:auto!important;z-index:25;margin:0!important;
+ background:var(--ok)!important;border:0!important;border-bottom:3px solid var(--o)!important;border-radius:0!important;box-shadow:0 10px 20px -16px #000!important;clip-path:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tabs .in{display:flex!important;flex-direction:row!important;gap:0!important;padding:0 8px!important;overflow-x:auto;scrollbar-width:none;grid-template-columns:none!important}
+.tabs .in::-webkit-scrollbar{display:none}
+.tabs .cap{display:none!important}
+.tabs a{flex:1 1 0;min-width:58px;flex-direction:column!important;justify-content:center!important;gap:2px!important;min-height:54px!important;padding:0 2px!important;color:#b9bcc3!important;background:none!important;border:0!important;border-radius:0!important;font-size:10.5px!important;font-weight:700;text-transform:uppercase;letter-spacing:.02em;box-shadow:none!important;position:relative}
+.tabs a .ico{width:20px;height:20px}
+.tabs a[aria-current=page]{color:#fff!important;background:none!important}
+.tabs a[aria-current=page]::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:5px;background:var(--o);clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.tabs a.lvtab .ico{color:#ff5a4f}
+@media(min-width:900px){.tabs .in{justify-content:center}.tabs a{flex:0 0 auto;min-width:0;flex-direction:row!important;gap:8px!important;font-size:13px!important;padding:0 18px!important}}
+.content{padding:0 14px}
+/* naslovnica: niska HUD traka */
+.hero{margin:12px 0 0}
+.board{min-height:0!important;padding:14px 16px!important;
+ background:linear-gradient(112deg,transparent 0 74%,var(--o) 74% 80%,transparent 80% 84%,#efeeeb 84% 87%,transparent 87%) right/100% 100% no-repeat,var(--ok)!important}
+.board .bh{gap:6px}
+.board .k{font-size:12px;max-width:72%}
+.bm{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:end!important;gap:6px 16px!important;margin-top:8px}
+.day{font-size:14px!important}
+.date{font-size:clamp(54px,14vw,84px)!important;line-height:.9!important}
+.cells{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;width:100%!important;grid-column:1/-1}
+.cells div{padding:7px 10px!important;display:flex!important;align-items:baseline;gap:6px;flex-wrap:wrap}
+.cells b{font-size:24px!important}
+.cells span{font-size:11.5px!important;margin:0!important}
+/* traka utakmica: tanki ticker */
+.strip{display:flex!important;gap:6px!important;overflow-x:auto;scrollbar-width:none;margin:8px 0 0!important;padding:0 0 2px!important}
+.strip::-webkit-scrollbar{display:none}
+.stub{flex:none!important;display:flex!important;flex-direction:row!important;align-items:center;gap:8px!important;min-height:44px;padding:4px 12px 4px 10px!important;width:auto!important;background:var(--card)!important;border:1px solid var(--line)!important;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+.stub .t{font:700 16px/1 "Chakra Petch",sans-serif!important;color:var(--o)}
+.stub .t small{display:block;font-size:10.5px;color:var(--mute)}
+.stub .lgs{display:flex;gap:2px}
+.stub .crest,.stub .crest img{width:22px!important;height:22px!important}
+.stub .lg{display:none!important}
+/* naslovi sekcija */
+.sec{margin-top:18px}
+.sec>.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 12px;padding-bottom:8px;margin-bottom:12px}
+.sec h2{font-size:clamp(28px,7vw,40px)!important;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:12px;height:26px;background:var(--o);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);flex:none}
+.sec h2>span:last-child{display:none}
+.sec>.sh .note{font-size:13px;margin:4px 0 0;max-width:60ch}
+/* utakmica: kompaktan red */
+.mc{margin-bottom:10px!important}
+.mh{padding:10px 12px 0!important}
+.rib{font-size:12px!important;gap:6px!important;padding:0!important}
+.rib .vn{font-size:12px;opacity:.85}
+.vs{display:grid!important;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto auto;gap:6px 12px!important;align-items:center;padding:10px 0!important;text-align:left!important}
+.vs .mid{grid-column:1;grid-row:1/3;display:flex!important;flex-direction:column;align-items:stretch;gap:4px;margin:0!important}
+.vs .mid .num{font-size:22px!important;padding:8px 4px!important;text-align:center;display:block}
+.vs .mid small{text-align:center;font-size:11.5px}
+.vs .side{grid-column:2;display:flex!important;flex-direction:row!important;align-items:center;gap:10px!important;text-align:left!important;min-width:0}
+.vs .side:first-child{grid-row:1}.vs .side:last-child{grid-row:2}
+.vs .side .crest,.vs .side .crest img{width:32px!important;height:32px!important;flex:none}
+.vs .side .nm{font-size:16px!important;font-weight:700;line-height:1.15;flex:1;min-width:0}
+.vs .side .rk{font-size:12px!important;color:var(--mute);margin:0!important;flex:none}
+.mc .odds{gap:6px!important}
+.mc .od{min-height:44px}
+.mc .more{margin:8px -12px 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;min-height:40px;background:repeating-linear-gradient(-45deg,transparent 0 8px,color-mix(in srgb,var(--ink) 4%,transparent) 8px 16px)!important}
+.mc .mh[aria-expanded=true] .more{background:var(--ok)!important;color:var(--o)!important}
+.mb{padding:12px!important}
+/* listići: traka rizika lijevo */
+.tickets{gap:12px!important}
+.tk{border-left:6px solid var(--c)!important}
+.tk .top{padding:10px 14px!important}
+.tk .legs{padding:2px 12px!important}
+.tk.won,.tk.lost{border-left-color:transparent!important}
+/* gumb za moj listić iznad dna */
+.fab{bottom:calc(14px + env(safe-area-inset-bottom))!important}
+@media(min-width:900px){
+ .content{padding:0 24px}
+ #fb,#bb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ #fb .mc,#bb .mc{margin:0!important}
+ .tickets{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.board .live{display:none!important}
+.mc .odds{margin:0!important}
+body[data-sec]:not([data-sec=nogomet]) .hero{display:none}
+body[data-sec]:not([data-sec=nogomet]) .sec{margin-top:14px}
 </style>
 </head>
 <body>
