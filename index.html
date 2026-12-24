@@ -667,6 +667,14 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .mc .odds{margin:0!important}
 body[data-sec]:not([data-sec=nogomet]) .hero{display:none}
 body[data-sec]:not([data-sec=nogomet]) .sec{margin-top:14px}
+/* Baterija šanse listića (Mario, 24. 12.): boja po procijenjenoj šansi cijelog listića */
+.batt{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0;margin-top:8px;--bc:#e5484d}
+.batt.b-o{--bc:#f5841f}.batt.b-y{--bc:#f2c94c}.batt.b-g{--bc:#30c46b}
+.batt .bt-body{position:relative;width:132px;height:26px;border:2px solid var(--bc);border-radius:6px;padding:2px;box-sizing:border-box;overflow:hidden;background:rgba(127,127,127,.12)}
+.batt .bt-fill{display:block;height:100%;border-radius:3px;background:var(--bc)}
+.batt .bt-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;letter-spacing:.02em;color:inherit;text-shadow:0 0 3px rgba(0,0,0,.35)}
+.batt .bt-cap{width:4px;height:11px;background:var(--bc);border-radius:0 2px 2px 0}
+.batt .bt-lbl{flex-basis:100%;font-size:12px;font-weight:700;color:var(--bc);letter-spacing:.03em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -878,11 +886,13 @@ const legX=l=>{if(l[10])return l[10];const ln=l[9],m=l[5]&&findM(l[5]);if(!ln||!
 const legLogos=e=>{const ps=String(e).split(" – ");if(ps.length!==2)return "";return `<span class="lgo">${ps.map(n=>{const src=logoSrc("",n);return src?`<img src="${src}" alt="" loading="lazy">`:""}).join("")}</span>`};
 const finHTML=l=>{const r=l[11],d=l[12];if(!r&&!d)return "";const dt=d?(typeof d==="object"?(d[L]||d.hr):d):"";return `<span class="fin">${[r,dt].filter(Boolean).join(" · ")}</span>`};
 const legHTML=l=>{const [sp,e,m,o,r,id,at]=l;const x=legX(l);return `<div class="leg${r?" "+r:""}${x?" lk":""}"${x?' role="button" tabindex="0" aria-expanded="false"':""}><svg class="ico"><use href="${r==="w"?"#i-ok":r==="l"?"#i-no":SP[sp]}"/></svg><div><b>${m}</b><small>${legLogos(e)}${e}</small>${whenHTML(id,at)}</div><span class="o"><span class="ov"><span class="on">${fx(o)}</span>${finHTML(l)}</span>${x?'<svg class="ico chev"><use href="#i-dn"/></svg>':""}</span>${x?`<div class="lx">${x.p?`<div class="lxp"><span class="num">${x.p}%</span><span>${t("lxP")}</span></div>`:""}<p class="lxw"><b>${t("lxWhy")}</b> ${x.why}</p>${x.text?`<p class="lxt">${x.text}</p>`:""}${x.id&&findM(x.id)?`<button type="button" class="lxgo" data-go="${x.id}" data-s="${x.s}">${t("lxGo")}</button>`:""}</div>`:""}</div>`};
+const BATT=[[35,"g",{hr:"Sigurno",en:"Safe",de:"Sicher"}],[20,"y",{hr:"Dobro",en:"Good",de:"Gut"}],[8,"o",{hr:"Srednje",en:"Medium",de:"Mittel"}],[0,"r",{hr:"Rizično",en:"Risky",de:"Riskant"}]];
+const battHTML=ch=>{const b=BATT.find(x=>ch>=x[0]),w=Math.max(4,Math.min(100,ch));return `<span class="batt b-${b[1]}" role="img" aria-label="${t("chance")} ${ch}%"><span class="bt-body"><span class="bt-fill" style="width:${w}%"></span><span class="bt-txt">${ch}%</span></span><span class="bt-cap"></span><span class="bt-lbl">${b[2][L]||b[2].hr} · ${t("chance")}</span></span>`};
 const ticket=(s,st)=>{const tt=st==="won"?s.legs.reduce((x,l)=>x*(l[4]==="n"?1:l[3]),1):prod(s.legs),tier=/S[89]$/.test(String(s.id))?"j":s.tier,ws=s.legs.filter(l=>l[4]==="w").length;const ch=s.legs.every(l=>l[7])?Math.round(s.legs.reduce((x,l)=>x*l[7]/100,1)*100):0;
  return `<div class="tk card ${tier}${st?" "+st:""}">${st?`<svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><use href="#wm-${st==="won"?"ok":"no"}"/></svg>`:""}
 <div class="top"><div><span class="tier">${tier==="j"?t("jp"):t(s.tier)}</span><h3>${s.name}</h3></div><span>${s.legs.length} ${plur(s.legs.length,"leg")}</span></div>
 <div class="legs">${s.legs.map(legHTML).join("")}</div>
-<div class="foot"><div class="tot"><span class="note">${t("tot")}</span><span class="num">${fx(tt)}</span>${ch?`<span class="ch">${t("chance")} ${ch}%</span>`:""}</div>
+<div class="foot"><div class="tot"><span class="note">${t("tot")}</span><span class="num">${fx(tt)}</span>${ch?battHTML(ch):""}</div>
 ${st?`<div class="res ${st}"><svg class="ico"><use href="#i-${st==="won"?"ok":"no"}"/></svg>${t(st)} · ${t("of")(ws,s.legs.length)}</div>`:`<div class="stake"><label>${t("stake")} <input type="number" min="0" step="0.5" value="2" data-t="${tt}" inputmode="decimal"></label><span>${t("pay")} <b class="pay">${fx(2*tt)} €</b></span></div>`}</div></div>`};
 const visible=s=>!(hideRisky&&!isOwner&&s.tier==="r");
 const drawT=()=>{$("tf").innerHTML=[["sve","sAll"],["s","sS"],["m","sM"],["r","sR"]].filter(([k])=>!(k==="r"&&hideRisky&&!isOwner)).map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${tf===k}">${t(l)}</button>`).join("");
