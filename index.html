@@ -667,13 +667,16 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .mc .odds{margin:0!important}
 body[data-sec]:not([data-sec=nogomet]) .hero{display:none}
 body[data-sec]:not([data-sec=nogomet]) .sec{margin-top:14px}
-/* Baterija šanse listića (Mario, 24. 12.): boja po procijenjenoj šansi cijelog listića */
-.batt{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0;margin-top:8px;--bc:#e5484d}
+/* Šansa listića kao kladionički tiket (Mario, 24. i 25. 12.): boja po procijenjenoj šansi cijelog listića */
+.batt{display:flex;align-items:center;flex-wrap:wrap;gap:5px 0;margin-top:8px;--bc:#e5484d}
 .batt.b-o{--bc:#f5841f}.batt.b-y{--bc:#f2c94c}.batt.b-g{--bc:#30c46b}
-.batt .bt-body{position:relative;width:132px;height:26px;border:2px solid var(--bc);border-radius:6px;padding:2px;box-sizing:border-box;overflow:hidden;background:rgba(127,127,127,.12)}
-.batt .bt-fill{display:block;height:100%;border-radius:3px;background:var(--bc)}
+.batt .bt-tk{display:flex;width:176px;height:30px;
+ -webkit-mask:radial-gradient(circle 6px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 6px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.batt .bt-stub{flex:0 0 34px;display:flex;align-items:center;justify-content:center;padding-left:4px;box-sizing:border-box;background:var(--bc);color:#141414;border-radius:5px 0 0 5px}
+.batt .bt-body{position:relative;flex:1;border-left:2px dashed rgba(20,20,20,.55);background:color-mix(in srgb,var(--bc) 16%,transparent);border-radius:0 5px 5px 0;overflow:hidden}
+.batt .bt-fill{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--bc) 0 7px,color-mix(in srgb,var(--bc) 82%,#fff) 7px 14px)}
 .batt .bt-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;letter-spacing:.02em;color:inherit;text-shadow:0 0 3px rgba(0,0,0,.35)}
-.batt .bt-cap{width:4px;height:11px;background:var(--bc);border-radius:0 2px 2px 0}
 .batt .bt-lbl{flex-basis:100%;font-size:12px;font-weight:700;color:var(--bc);letter-spacing:.03em;text-transform:uppercase}
 </style>
 </head>
@@ -887,7 +890,7 @@ const legLogos=e=>{const ps=String(e).split(" – ");if(ps.length!==2)return "";
 const finHTML=l=>{const r=l[11],d=l[12];if(!r&&!d)return "";const dt=d?(typeof d==="object"?(d[L]||d.hr):d):"";return `<span class="fin">${[r,dt].filter(Boolean).join(" · ")}</span>`};
 const legHTML=l=>{const [sp,e,m,o,r,id,at]=l;const x=legX(l);return `<div class="leg${r?" "+r:""}${x?" lk":""}"${x?' role="button" tabindex="0" aria-expanded="false"':""}><svg class="ico"><use href="${r==="w"?"#i-ok":r==="l"?"#i-no":SP[sp]}"/></svg><div><b>${m}</b><small>${legLogos(e)}${e}</small>${whenHTML(id,at)}</div><span class="o"><span class="ov"><span class="on">${fx(o)}</span>${finHTML(l)}</span>${x?'<svg class="ico chev"><use href="#i-dn"/></svg>':""}</span>${x?`<div class="lx">${x.p?`<div class="lxp"><span class="num">${x.p}%</span><span>${t("lxP")}</span></div>`:""}<p class="lxw"><b>${t("lxWhy")}</b> ${x.why}</p>${x.text?`<p class="lxt">${x.text}</p>`:""}${x.id&&findM(x.id)?`<button type="button" class="lxgo" data-go="${x.id}" data-s="${x.s}">${t("lxGo")}</button>`:""}</div>`:""}</div>`};
 const BATT=[[35,"g",{hr:"Sigurno",en:"Safe",de:"Sicher"}],[20,"y",{hr:"Dobro",en:"Good",de:"Gut"}],[8,"o",{hr:"Srednje",en:"Medium",de:"Mittel"}],[0,"r",{hr:"Rizično",en:"Risky",de:"Riskant"}]];
-const battHTML=ch=>{const b=BATT.find(x=>ch>=x[0]),w=Math.max(4,Math.min(100,ch));return `<span class="batt b-${b[1]}" role="img" aria-label="${t("chance")} ${ch}%"><span class="bt-body"><span class="bt-fill" style="width:${w}%"></span><span class="bt-txt">${ch}%</span></span><span class="bt-cap"></span><span class="bt-lbl">${b[2][L]||b[2].hr} · ${t("chance")}</span></span>`};
+const battHTML=ch=>{const b=BATT.find(x=>ch>=x[0]),w=Math.max(4,Math.min(100,ch));return `<span class="batt b-${b[1]}" role="img" aria-label="${t("chance")} ${ch}%"><span class="bt-tk"><span class="bt-stub"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 2h12v20l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 22z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="bt-body"><span class="bt-fill" style="width:${w}%"></span><span class="bt-txt">${ch}%</span></span></span><span class="bt-lbl">${b[2][L]||b[2].hr} · ${t("chance")}</span></span>`};
 const ticket=(s,st)=>{const tt=st==="won"?s.legs.reduce((x,l)=>x*(l[4]==="n"?1:l[3]),1):prod(s.legs),tier=/S[89]$/.test(String(s.id))?"j":s.tier,ws=s.legs.filter(l=>l[4]==="w").length;const ch=s.legs.every(l=>l[7])?Math.round(s.legs.reduce((x,l)=>x*l[7]/100,1)*100):0;
  return `<div class="tk card ${tier}${st?" "+st:""}">${st?`<svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><use href="#wm-${st==="won"?"ok":"no"}"/></svg>`:""}
 <div class="top"><div><span class="tier">${tier==="j"?t("jp"):t(s.tier)}</span><h3>${s.name}</h3></div><span>${s.legs.length} ${plur(s.legs.length,"leg")}</span></div>
