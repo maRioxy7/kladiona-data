@@ -678,6 +678,14 @@ body[data-sec]:not([data-sec=nogomet]) .sec{margin-top:14px}
 .batt .bt-fill{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--bc) 0 7px,color-mix(in srgb,var(--bc) 82%,#fff) 7px 14px)}
 .batt .bt-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;letter-spacing:.02em;color:inherit;text-shadow:0 0 3px rgba(0,0,0,.35)}
 .batt .bt-lbl{flex-basis:100%;font-size:12px;font-weight:700;color:var(--bc);letter-spacing:.03em;text-transform:uppercase}
+/* Završeni: filtar po danu i kvadratići pogođeni/pali (Mario, 25. 12.) */
+.dnf{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+.dnc{display:flex;gap:10px;flex-wrap:wrap}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:800;font-size:14px;cursor:pointer;user-select:none}
+.ck input{width:20px;height:20px;margin:0;cursor:pointer}
+.ck-w input{accent-color:#30c46b}.ck-l input{accent-color:#e5484d}
+.ck-w span{color:#30c46b}.ck-l span{color:#e5484d}
+.ck b{min-width:22px;padding:1px 7px;border-radius:999px;background:rgba(127,127,127,.16);font-size:12px;text-align:center}
 </style>
 </head>
 <body>
@@ -901,10 +909,20 @@ const visible=s=>!(hideRisky&&!isOwner&&s.tier==="r");
 const drawT=()=>{$("tf").innerHTML=[["sve","sAll"],["s","sS"],["m","sM"],["r","sR"]].filter(([k])=>!(k==="r"&&hideRisky&&!isOwner)).map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${tf===k}">${t(l)}</button>`).join("");
  const open=D.slips.filter(s=>s.status==="open"&&visible(s)&&(tf==="sve"||s.tier===tf)).sort((x,y)=>prod(x.legs)-prod(y.legs));
  $("tk").innerHTML=open.length?open.map(s=>ticket(s)).join(""):`<div class="empty">${t("noOpen")}</div>`};
+let dnD="sve",dnW=true,dnL=true;
 const drawDn=()=>{const done=D.slips.filter(s=>s.status!=="open").concat(D.done||[]);
  const demo=[{id:"d1",name:t("demoW"),tier:"s",legs:[["fb","A – B",t("hw"),1.4,"w"],["bb","C – D",trM("Ukupno više od 221,5"),1.85,"w"],["fb","E – F",trM("Oba tima daju gol"),1.6,"w"]]},
  {id:"d2",name:t("demoL"),tier:"r",legs:[["fb","A – B",trM("Neriješeno"),3.3,"l"],["fb","C – D",trM("Više od 2,5 gola"),1.5,"w"],["bb","E – F",t("aw"),2.1,"w"]]}];
- $("dn").innerHTML=(done.length?`<div class="tickets">${done.map(s=>ticket(s,s.status)).join("")}</div>`:`<div class="empty">${t("noDone")}</div>`)+`<p class="note" style="margin-top:24px">${t("demo")}</p><div class="demo">${ticket(demo[0],"won")}${ticket(demo[1],"lost")}</div>`};
+ const DN={hr:{w:"Pogođeni",l:"Pali",day:"Dan",none:"Nema listića za ovaj izbor."},en:{w:"Won",l:"Lost",day:"Day",none:"No slips for this choice."},de:{w:"Gewonnen",l:"Verloren",day:"Tag",none:"Keine Scheine für diese Auswahl."}}[L]||{};
+ const dd=s=>{const m=/^(\d\d)(\d\d)-/.exec(String(s.id));if(m)return m[1]+m[2];const d=D.date||"";return d.slice(8,10)+d.slice(5,7)};
+ const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ const lbl=k=>{const d=+k.slice(0,2),m=+k.slice(2,4);return L==="en"?d+" "+MO[m-1]:L==="de"?d+"."+m+".":d+". "+m+"."};
+ const days=[...new Set(done.map(dd))];if(dnD!=="sve"&&!days.includes(dnD))dnD="sve";
+ const inDay=done.filter(s=>dnD==="sve"||dd(s)===dnD),nW=inDay.filter(s=>s.status==="won").length,nL=inDay.filter(s=>s.status==="lost").length;
+ const shown=inDay.filter(s=>s.status==="won"?dnW:s.status==="lost"?dnL:true);
+ const ctl=done.length?`<div class="dnf"><div class="chips" role="group" aria-label="${DN.day}">${["sve",...days].map(k=>`<button type="button" data-dd="${k}" aria-pressed="${dnD===k}">${k==="sve"?t("sAll"):lbl(k)}</button>`).join("")}</div><div class="dnc"><label class="ck ck-w"><input type="checkbox" data-dw${dnW?" checked":""}><span>${DN.w}</span><b>${nW}</b></label><label class="ck ck-l"><input type="checkbox" data-dl${dnL?" checked":""}><span>${DN.l}</span><b>${nL}</b></label></div></div>`:"";
+ $("dn").innerHTML=(done.length?ctl+(shown.length?`<div class="tickets">${shown.map(s=>ticket(s,s.status)).join("")}</div>`:`<div class="empty">${DN.none}</div>`):`<div class="empty">${t("noDone")}</div>`)+`<p class="note" style="margin-top:24px">${t("demo")}</p><div class="demo">${ticket(demo[0],"won")}${ticket(demo[1],"lost")}</div>`};
+document.addEventListener("change",e=>{const x=e.target;if(x.matches&&x.matches("[data-dw]")){dnW=x.checked;drawDn()}else if(x.matches&&x.matches("[data-dl]")){dnL=x.checked;drawDn()}});
 const drawMy=()=>{const tt=my.reduce((x,p)=>x*p.o,1);$("myc").textContent=my.length;
  $("fab").classList.toggle("on",my.length>0&&!["#moj","#admin"].includes(location.hash));$("fn").textContent=t("fabN")(my.length);$("ft").textContent=fx(tt);
  $("my").innerHTML=my.length?`<div class="tickets"><div class="tk card m"><div class="top"><h3>${t("my")}</h3><button type="button" class="add" id="clr">${t("clr")}</button></div>
@@ -937,6 +955,7 @@ document.addEventListener("click",e=>{
  const r=e.target.closest(".stub");if(r){if(r.dataset.s==="nogomet"&&lgF!=="sve"){lgF="sve";drawFb()}location.hash=r.dataset.s;setTimeout(()=>openM(r.dataset.id),40);return}
  const fb=e.target.closest("[data-l]");if(fb){lgF=fb.dataset.l;drawFb();return}
  const ff=e.target.closest("[data-f]");if(ff){tf=ff.dataset.f;drawT();return}
+ const fd=e.target.closest("[data-dd]");if(fd){dnD=fd.dataset.dd;drawDn();return}
  if(e.target.closest("#fab,#mybtn")){location.hash="moj";return}
  if(e.target.closest("#admbtn")){location.hash="admin";return}
  const act=e.target.closest("[data-act]");if(act)adminAct(act.dataset.act,act.dataset.v);
